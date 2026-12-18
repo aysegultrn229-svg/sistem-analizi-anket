@@ -65,4 +65,462 @@
   </div>
   <canvas id="emberCanvas"></canvas>
 
-  <header class="sticky top-0 z-40 backdrop-blur
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#070B19]/80 border-b border-sky-400/20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 group text-left">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-400 to-purple-500 flex items-center justify-center shadow-lg shadow-sky-500/30">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="block text-sm font-extrabold tracking-tight text-white leading-none">SysAnalyst<span class="text-sky-400">.Core</span></span>
+          <span class="block text-[10px] text-purple-200/70 font-medium tracking-wider uppercase mt-0.5">Yetkinlik Değerlendirme</span>
+        </div>
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="btnToggleSound" class="p-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-sky-400/25 text-sky-300 transition"><i id="iconSound" data-lucide="volume-2" class="w-4 h-4"></i></button>
+        <button id="btnOpenQR" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-sky-400/25 text-xs font-medium text-slate-200 transition"><i data-lucide="qr-code" class="w-4 h-4 text-sky-400"></i><span class="hidden sm:inline">QR Kod</span></button>
+        <button id="btnOpenAdmin" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/40 text-xs font-semibold text-purple-200 transition"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span class="hidden sm:inline">Yönetici Paneli</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <section id="viewLanding" class="fade-in max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>Temel BT Kariyer Yönetimi • Sistem Analizi
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight mb-3">
+          Sistem Analizi <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-purple-400">Yetkinlik &amp; Kariyer</span> Değerlendirmesi
+        </h1>
+        <p class="text-slate-300/85 text-sm sm:text-base max-w-xl mx-auto">8 hızlı 1–5 puanlama ve 4 gerçek senaryo sorusuyla baskın BT profilini keşfet. Sana özel Kariyer Profil Kartını anında al.</p>
+      </div>
+      <div class="volcanic-card lava-glow-border rounded-2xl p-6 sm:p-8">
+        <h2 class="text-base font-bold text-white mb-1 flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-sky-400"></i>Aday Bilgileri</h2>
+        <p class="text-xs text-slate-400 mb-6">Kişisel Kariyer Kartının oluşturulması için bilgilerini gir.</p>
+        <form id="startForm" class="space-y-4">
+          <div>
+            <label for="inputName" class="block text-xs font-medium text-slate-200 mb-1.5">İsim Soyisim <span class="text-sky-400">*</span></label>
+            <input id="inputName" type="text" required placeholder="Örn: Gül Yılmaz" class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-700/90 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputDept" class="block text-xs font-medium text-slate-200 mb-1.5">Bölüm <span class="text-sky-400">*</span></label>
+              <input id="inputDept" type="text" required placeholder="Örn: Yönetim Bilişim Sistemleri" class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-700/90 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+            </div>
+            <div>
+              <label for="inputLevel" class="block text-xs font-medium text-slate-200 mb-1.5">Sınıf / Deneyim</label>
+              <select id="inputLevel" class="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-700/90 text-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50">
+                <option value="Belirtilmedi" selected>Seçiniz...</option>
+                <option value="1. Sınıf">1. Sınıf</option>
+                <option value="2. Sınıf">2. Sınıf</option>
+                <option value="3. Sınıf">3. Sınıf</option>
+                <option value="4. Sınıf / Yeni Mezun">4. Sınıf / Yeni Mezun</option>
+                <option value="Yüksek Lisans / Profesyonel">Yüksek Lisans / Profesyonel</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition">
+            Değerlendirmeye Başla <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="viewSurvey" class="hidden max-w-2xl mx-auto">
+      <div class="mb-6">
+        <div class="flex items-center justify-between text-xs font-medium mb-2">
+          <span id="surveyStepBadge" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/35 font-semibold">Soru 1 / 12</span>
+          <span id="surveyProgressText" class="text-slate-300">%8 tamamlandı</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden border border-sky-400/20">
+          <div id="surveyProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-purple-500 rounded-full transition-all duration-300" style="width:8%;"></div>
+        </div>
+      </div>
+      <div id="questionCardBox" class="volcanic-card lava-glow-border rounded-2xl p-6 sm:p-8 slide-in-right">
+        <span id="questionCategoryTag" class="inline-block text-[11px] uppercase tracking-wider font-bold text-sky-300 bg-sky-500/15 border border-sky-400/30 px-2.5 py-1 rounded-lg mb-3"></span>
+        <h2 id="questionText" class="text-lg sm:text-xl font-bold text-white leading-snug mb-6"></h2>
+        <div id="optionsContainer" class="space-y-3"></div>
+        <div class="flex items-center justify-between mt-8 pt-5 border-t border-slate-800/80">
+          <button id="btnPrevQuestion" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold disabled:opacity-40"><i data-lucide="arrow-left" class="w-4 h-4"></i>Önceki</button>
+          <button id="btnNextQuestion" disabled class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-purple-500 text-slate-950 text-xs font-extrabold disabled:opacity-40"><span id="nextBtnLabel">Sonraki</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewReport" class="hidden max-w-3xl mx-auto fade-in">
+      <div id="reportContainer"></div>
+    </section>
+
+    <section id="viewAdmin" class="hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-black text-white flex items-center gap-2.5"><i data-lucide="users" class="w-6 h-6 text-sky-400"></i>Canlı Sınıf &amp; İK Paneli</h2>
+          <p class="text-xs text-slate-400 mt-1">Tüm cihazlardan gelen veriler anlık olarak burada toplanır.
+            <span id="adminConnectionStatus" class="inline-flex items-center gap-1 ml-2 text-emerald-400 font-medium"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Canlı Bağlantı</span>
+          </p>
+        </div>
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-400/30 text-xs font-semibold text-slate-200 flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-4 h-4"></i>Ankete Dön</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="volcanic-card rounded-2xl p-5"><span class="text-xs text-slate-400">Toplam Katılımcı</span><div id="statTotal" class="text-3xl font-black text-white mt-1">0</div></div>
+        <div class="volcanic-card rounded-2xl p-5"><span class="text-xs text-slate-400">Sınıfın Baskın Profili</span><div id="statTopCompetency" class="text-xl font-black text-sky-400 mt-2">Henüz veri yok</div></div>
+        <div class="volcanic-card rounded-2xl p-5"><span class="text-xs text-slate-400">Canlı Akış</span><div class="text-sm font-bold text-emerald-400 mt-2 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Gerçek Zamanlı</div></div>
+      </div>
+      <div class="volcanic-card rounded-2xl p-5 sm:p-6 mb-6">
+        <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-purple-400"></i>Canlı Sınıf Dağılımı</h3>
+        <div id="classChartBars" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 mb-5">
+        <input id="adminSearch" type="text" placeholder="İsim veya bölüm ara..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-700 text-sm text-white placeholder-slate-500" />
+        <select id="adminFilterComp" class="px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-700 text-sm text-slate-200">
+          <option value="ALL">Tüm Yetkinlikler</option>
+          <option value="mikro">Baskın: Mikro</option>
+          <option value="mezo">Baskın: Mezo</option>
+          <option value="makro">Baskın: Makro</option>
+          <option value="meta">Baskın: Meta</option>
+        </select>
+      </div>
+      <div class="volcanic-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <tr><th class="px-4 py-3.5">Aday</th><th class="px-4 py-3.5">Bölüm / Sınıf</th><th class="px-4 py-3.5">Baskın Profil</th><th class="px-4 py-3.5 hidden md:table-cell">Dağılım (%)</th><th class="px-4 py-3.5 text-right">İşlem</th></tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-800/70">
+              <tr><td colspan="5" class="px-4 py-10 text-center text-slate-400 text-xs">Katılımcı yanıtları bekleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalQR" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="volcanic-card lava-glow-border rounded-2xl max-w-sm w-full p-6 text-center fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="qr-code" class="w-5 h-5 text-sky-400"></i>Anket QR Kodu</h3>
+        <button id="btnCloseQR" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="bg-white p-4 rounded-2xl inline-block mb-4"><div id="qrcodeContainer"></div></div>
+      <div class="flex items-center gap-2 bg-slate-950/70 border border-slate-700 rounded-xl p-2">
+        <input id="qrLinkInput" type="text" readonly class="bg-transparent text-xs text-slate-300 flex-1 outline-none px-1 truncate" />
+        <button id="btnCopyQRLink" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-purple-500 text-slate-950 font-bold text-xs">Kopyala</button>
+      </div>
+      <p id="qrCopyFeedback" class="text-[11px] text-emerald-400 h-4 mt-2"></p>
+    </div>
+  </div>
+
+  <div id="modalAdminPin" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="volcanic-card lava-glow-border rounded-2xl max-w-xs w-full p-6 fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-sky-400"></i>Yönetici Girişi</h3>
+        <button id="btnClosePin" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">Canlı sınıf panelini açmak için şifrenizi giriniz.</p>
+      <input id="inputAdminPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-widest text-lg font-bold px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700 text-white mb-3" />
+      <p id="pinError" class="text-xs text-rose-400 mb-3 hidden">Hatalı şifre.</p>
+      <button id="btnSubmitPin" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-purple-500 text-slate-950 font-extrabold text-xs">Giriş Yap</button>
+    </div>
+  </div>
+
+  <div id="modalReportDetail" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="bg-[#070B19] border border-sky-400/40 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative">
+      <button id="btnCloseReportDetail" class="sticky top-0 float-right p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 z-10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div id="modalReportDetailContent" class="clear-both pt-2"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAdzivA9y5CwN-YSL19APQVMiQP1BKaDBk",
+      authDomain: "sistem-analizi-anket.firebaseapp.com",
+      databaseURL: "https://sistem-analizi-anket-default-rtdb.firebaseio.com",
+      projectId: "sistem-analizi-anket",
+      storageBucket: "sistem-analizi-anket.firebasestorage.app",
+      messagingSenderId: "1070504411505",
+      appId: "1:1070504411505:web:a06ea676c6487ebe2336d0",
+      measurementId: "G-XRC8PEYEK9"
+    };
+
+    let db = null;
+    let allSubmissions = [];
+
+    function updateConnStatus(ok) {
+      const el = document.getElementById('adminConnectionStatus');
+      if (!el) return;
+      el.className = ok ? "inline-flex items-center gap-1 ml-2 text-emerald-400 font-medium" : "inline-flex items-center gap-1 ml-2 text-amber-400 font-medium";
+      el.innerHTML = ok ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Canlı Bağlantı` : `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Bağlantı Hatası`;
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+      updateConnStatus(true);
+      onValue(ref(db, 'survey_responses'), (snapshot) => {
+        const data = snapshot.val();
+        const items = [];
+        if (data) Object.keys(data).forEach((k) => items.push({ id: k, ...data[k] }));
+        items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        allSubmissions = items;
+        renderAdminPanel();
+      }, () => updateConnStatus(false));
+    } catch (e) {
+      updateConnStatus(false);
+    }
+
+    // Ses Efektleri
+    let soundEnabled = true;
+    const playTone = (f1, f2, d) => {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(f1, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + d);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d);
+      } catch (_) {}
+    };
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('iconSound').setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+      lucide.createIcons();
+    });
+
+    function launchSparks() {
+      const c = document.getElementById('emberCanvas'), ctx = c.getContext('2d');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const colors = ['#38BDF8', '#7DD3FC', '#A855F7', '#C084FC'];
+      const pts = Array.from({ length: 75 }, () => ({ x: Math.random() * c.width, y: c.height + 20, vx: (Math.random() - 0.5) * 4, vy: -(Math.random() * 7 + 3.5), s: Math.random() * 4 + 2, col: colors[Math.floor(Math.random() * colors.length)], l: 1 }));
+      let f = 0;
+      const anim = () => {
+        f++; ctx.clearRect(0, 0, c.width, c.height);
+        pts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.l -= 0.012; if (p.l > 0) { ctx.globalAlpha = p.l; ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.s, p.s); } });
+        ctx.globalAlpha = 1;
+        if (f < 100) requestAnimationFrame(anim); else ctx.clearRect(0, 0, c.width, c.height);
+      };
+      anim();
+    }
+
+    const COMPETENCIES = {
+      mikro: { label: 'Mikro Yetkinlik', short: 'Mikro', archetype: 'Teknik Mimar', colorText: 'text-sky-300', colorBg: 'bg-sky-400', badge: 'bg-sky-500/15 text-sky-200 border-sky-400/40', strength: 'SQL, UML, BPMN ve teknik standartlarda güçlü bir temelin var.', growth: 'Teknik gücünü gerçek dünya projeleri ve sektör trendleriyle birleştir.' },
+      mezo: { label: 'Mezo Yetkinlik', short: 'Mezo', archetype: 'Stratejik Çözümcü', colorText: 'text-cyan-300', colorBg: 'bg-cyan-400', badge: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40', strength: 'SRS dokümantasyonu, wireframe ve süreç modelleme senin oyun alanın.', growth: 'Projelerini uluslararası sertifikalar ve sektör analizleriyle destekle.' },
+      makro: { label: 'Makro Yetkinlik', short: 'Makro', archetype: 'Vizyoner Köprü', colorText: 'text-purple-300', colorBg: 'bg-purple-400', badge: 'bg-purple-500/15 text-purple-200 border-purple-400/40', strength: 'İş hedefleri ile teknoloji arasında köprü kurup büyük resmi görüyorsun.', growth: 'Vizyonunu SQL ve UML gibi uygulamalı araçlarla güçlendir.' },
+      meta: { label: 'Meta Yetkinlik', short: 'Meta', archetype: 'Çevik Adaptör', colorText: 'text-fuchsia-300', colorBg: 'bg-fuchsia-400', badge: 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/40', strength: 'Kriz anında soğukkanlılık, adaptasyon ve hızlı öğrenme gücün yüksek.', growth: 'Çevikliğini teknik dokümantasyon standartlarıyla birleştir.' }
+    };
+
+    const QUESTIONS = [
+      { type: 'likert', tag: 'MİKRO • 1–5', text: 'SQL sorguları, UML/BPMN diyagramları ve uluslararası analiz sertifikaları üzerine çalışmak beni motive eder.', scoresTarget: 'mikro' },
+      { type: 'likert', tag: 'MEZO • 1–5', text: 'Bir fikri somut bir gereksinim dokümanına (SRS) veya Figma ekran taslağına dönüştürmekten keyif alırım.', scoresTarget: 'mezo' },
+      { type: 'likert', tag: 'MAKRO • 1–5', text: 'Teknoloji projelerinde koddan çok pazar değerini ve sektör trendlerini (Fintech, ERP) analiz ederim.', scoresTarget: 'makro' },
+      { type: 'likert', tag: 'META • 1–5', text: 'Bilmediğim yeni bir yapay zeka aracını tek başıma araştırıp hızla işime uyarlayabilirim.', scoresTarget: 'meta' },
+      { type: 'likert', tag: 'MİKRO • 1–5', text: 'Karmaşık iş kurallarını standart diyagram ve veritabanı ilişkileriyle belgelemeye yatkınım.', scoresTarget: 'mikro' },
+      { type: 'likert', tag: 'MEZO • 1–5', text: 'Ekip projelerinde kullanıcı ihtiyaçlarını toplayıp yazılımcıya net bir taslakla aktarırım.', scoresTarget: 'mezo' },
+      { type: 'likert', tag: 'MAKRO • 1–5', text: 'Çalışmak istediğim sektörlerin (bankacılık, e-ticaret) iş modellerini şimdiden takip ediyorum.', scoresTarget: 'makro' },
+      { type: 'likert', tag: 'META • 1–5', text: 'Ani plan değişikliklerinde sakin kalıp alternatif çözüm yolu üretmekte iyiyim.', scoresTarget: 'meta' },
+      { type: 'scenario', tag: 'SENARYO • MİKRO', text: 'Yazılımcı, indirim kuralını yanlış anladığı için veritabanında hatalı kayıt oluşuyor. Ne yaparsın?', options: [
+        { text: 'SQL ve iş kurallarını kontrol edip net bir UML/kural tablosu çıkarırım.', s: { mikro: 5, mezo: 1, makro: 0, meta: 0 } },
+        { text: 'Ekran taslağını güncelleyip test senaryolarını dokümana eklerim.', s: { mikro: 1, mezo: 5, makro: 0, meta: 0 } },
+        { text: 'Hatanın müşteri ve ciroya etkisini raporlayıp öncelik belirlerim.', s: { mikro: 0, mezo: 1, makro: 5, meta: 0 } },
+        { text: 'Yazılımcıyla birebir oturup sorunu çözer, süreci not alırım.', s: { mikro: 0, mezo: 1, makro: 0, meta: 5 } }
+      ]},
+      { type: 'scenario', tag: 'SENARYO • MEZO', text: 'Üniversitenin yemekhane rezervasyon sistemi çok yavaş ve öğrenciler şikayetçi. Ne yaparsın?', options: [
+        { text: 'Öğrenci görüşlerini toplayıp wireframe ve kapsamlı bir SRS raporu hazırlarım.', s: { mikro: 1, mezo: 5, makro: 0, meta: 0 } },
+        { text: 'Veritabanı sorgularındaki darboğazı ve mimariyi incelerim.', s: { mikro: 5, mezo: 1, makro: 0, meta: 0 } },
+        { text: 'Diğer üniversitelerin kullandığı çözümleri kıyaslarım.', s: { mikro: 0, mezo: 1, makro: 5, meta: 0 } },
+        { text: 'Kısa vadede yoğunluğu azaltacak pratik geçici çözüm öneririm.', s: { mikro: 0, mezo: 0, makro: 1, meta: 5 } }
+      ]},
+      { type: 'scenario', tag: 'SENARYO • MAKRO', text: 'Bir banka yöneticisi "Rakiplerden daha yenilikçi bir mobil cüzdan istiyoruz" diyor. Ne yaparsın?', options: [
+        { text: 'Fintech trendlerini ve rakip iş modellerini analiz edip vizyon sunarım.', s: { mikro: 0, mezo: 1, makro: 5, meta: 0 } },
+        { text: 'Hızlı kullanım için prototip ekranları çizerim.', s: { mikro: 0, mezo: 5, makro: 1, meta: 0 } },
+        { text: 'Güvenlik standartları ve teknik entegrasyon gereksinimlerini listelerim.', s: { mikro: 5, mezo: 1, makro: 0, meta: 0 } },
+        { text: 'Ekibin yeni teknolojilere uyum hızını değerlendiririm.', s: { mikro: 0, mezo: 0, makro: 1, meta: 5 } }
+      ]},
+      { type: 'scenario', tag: 'SENARYO • META', text: 'Proje teslimine 1 gün kala müşteri fikrini değiştirdi ve yeni özellik istedi. Ne yaparsın?', options: [
+        { text: 'Sakin kalır, kritik ihtiyacı ayırır ve esnek bir teslim planı kurarım.', s: { mikro: 0, mezo: 1, makro: 0, meta: 5 } },
+        { text: 'İlk onaylanan gereksinim dokümanını açıp kapsamı yazılı revize ederim.', s: { mikro: 1, mezo: 5, makro: 0, meta: 0 } },
+        { text: 'Değişikliğin bütçe ve tarihe etkisini yönetime raporlarım.', s: { mikro: 0, mezo: 0, makro: 5, meta: 1 } },
+        { text: 'Veritabanında ve mevcut kurallarda kırılma yaratır mı diye bakarım.', s: { mikro: 5, mezo: 0, makro: 0, meta: 1 } }
+      ]}
+    ];
+
+    let candidateInfo = { name: '', dept: '', level: 'Belirtilmedi' };
+    let currentQ = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+
+    const views = { landing: document.getElementById('viewLanding'), survey: document.getElementById('viewSurvey'), report: document.getElementById('viewReport'), admin: document.getElementById('viewAdmin') };
+    const showView = (n) => { Object.keys(views).forEach(k => views[k].classList.toggle('hidden', k !== n)); window.scrollTo({ top: 0, behavior: 'smooth' }); lucide.createIcons(); };
+    window.goHome = () => { playTone(480, 320, 0.08); showView('landing'); };
+
+    document.getElementById('startForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      candidateInfo = { name: document.getElementById('inputName').value.trim(), dept: document.getElementById('inputDept').value.trim(), level: document.getElementById('inputLevel').value };
+      currentQ = 0; answers = new Array(QUESTIONS.length).fill(null);
+      playTone(440, 660, 0.14); renderQuestion(); showView('survey');
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ], pct = Math.round(((currentQ + 1) / QUESTIONS.length) * 100);
+      document.getElementById('surveyStepBadge').textContent = `Soru ${currentQ + 1} / ${QUESTIONS.length}`;
+      document.getElementById('surveyProgressText').textContent = `%${pct} tamamlandı`;
+      document.getElementById('surveyProgressBar').style.width = `${pct}%`;
+      document.getElementById('questionCategoryTag').textContent = q.tag;
+      document.getElementById('questionText').textContent = q.text;
+      const box = document.getElementById('optionsContainer'); box.innerHTML = '';
+
+      if (q.type === 'likert') {
+        const labels = ['Hiç Katılmıyorum', 'Katılmıyorum', 'Kararsızım', 'Katılıyorum', 'Kesinlikle Katılıyorum'];
+        const row = document.createElement('div'); row.className = 'grid grid-cols-5 gap-2';
+        for (let v = 1; v <= 5; v++) {
+          const sel = answers[currentQ] === v;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `p-3 rounded-xl border text-center transition ${sel ? 'bg-sky-500/30 border-sky-400 text-white' : 'bg-slate-950/60 border-slate-700 text-slate-300 hover:border-sky-400/50'}`;
+          b.innerHTML = `<div class="text-lg font-black">${v}</div><div class="text-[10px] leading-tight mt-1 hidden sm:block">${labels[v-1]}</div>`;
+          b.onclick = () => { answers[currentQ] = v; playTone(520, 260, 0.07); renderQuestion(); };
+          row.appendChild(b);
+        }
+        box.appendChild(row);
+      } else {
+        q.options.forEach((opt, idx) => {
+          const sel = answers[currentQ] === idx;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left p-4 rounded-xl border text-sm transition ${sel ? 'bg-purple-500/25 border-purple-400 text-white' : 'bg-slate-950/60 border-slate-700 text-slate-200 hover:border-sky-400/50'}`;
+          b.textContent = opt.text;
+          b.onclick = () => { answers[currentQ] = idx; playTone(520, 260, 0.07); renderQuestion(); };
+          box.appendChild(b);
+        });
+      }
+      document.getElementById('btnPrevQuestion').disabled = currentQ === 0;
+      document.getElementById('btnNextQuestion').disabled = answers[currentQ] === null;
+      document.getElementById('nextBtnLabel').textContent = currentQ === QUESTIONS.length - 1 ? 'Sonucu Gör' : 'Sonraki';
+    }
+
+    document.getElementById('btnPrevQuestion').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+    document.getElementById('btnNextQuestion').onclick = async () => {
+      if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); }
+      else await finishSurvey();
+    };
+
+    async function finishSurvey() {
+      const scores = { mikro: 0, mezo: 0, makro: 0, meta: 0 };
+      QUESTIONS.forEach((q, i) => {
+        if (q.type === 'likert') scores[q.scoresTarget] += answers[i];
+        else { const s = q.options[answers[i]].s; Object.keys(s).forEach(k => scores[k] += s[k]); }
+      });
+      const total = scores.mikro + scores.mezo + scores.makro + scores.meta || 1;
+      const pct = {
+        mikro: Math.round((scores.mikro / total) * 100),
+        mezo: Math.round((scores.mezo / total) * 100),
+        makro: Math.round((scores.makro / total) * 100),
+        meta: Math.round((scores.meta / total) * 100)
+      };
+      const dominant = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+      const record = { ...candidateInfo, scores, pct, dominant, timestamp: Date.now() };
+      if (db) { try { await push(ref(db, 'survey_responses'), record); } catch (_) {} }
+      playTone(392, 784, 0.25); launchSparks();
+      renderReportHTML(record, document.getElementById('reportContainer'));
+      showView('report');
+    }
+
+    function renderReportHTML(r, target) {
+      const c = COMPETENCIES[r.dominant] || COMPETENCIES.mikro;
+      const bars = ['mikro', 'mezo', 'makro', 'meta'].map(k => `
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-200">${COMPETENCIES[k].label}</span><span class="font-bold ${COMPETENCIES[k].colorText}">%${r.pct[k]}</span></div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full ${COMPETENCIES[k].colorBg}" style="width:${r.pct[k]}%"></div></div>
+        </div>`).join('');
+      target.innerHTML = `
+        <div class="volcanic-card lava-glow-border rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div><span class="text-xs text-slate-400">${r.dept} • ${r.level}</span><h2 class="text-2xl font-black text-white">${r.name}</h2></div>
+            <span class="px-3 py-1.5 rounded-full border text-xs font-bold ${c.badge}">${c.archetype} (${c.short})</span>
+          </div>
+          <div class="space-y-3 mb-6">${bars}</div>
+          <div class="grid sm:grid-cols-2 gap-4 mb-6">
+            <div class="bg-slate-950/60 border border-emerald-500/30 rounded-xl p-4"><h4 class="text-xs font-bold text-emerald-400 mb-1">Güçlü Yönün</h4><p class="text-xs text-slate-300">${c.strength}</p></div>
+            <div class="bg-slate-950/60 border border-sky-500/30 rounded-xl p-4"><h4 class="text-xs font-bold text-sky-400 mb-1">Gelişim Önerisi</h4><p class="text-xs text-slate-300">${c.growth}</p></div>
+          </div>
+          <button onclick="goHome()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-400/30 text-xs font-bold text-white">Yeni Değerlendirme Başlat</button>
+        </div>`;
+    }
+
+    function renderAdminPanel() {
+      const total = allSubmissions.length;
+      document.getElementById('statTotal').textContent = total;
+      const counts = { mikro: 0, mezo: 0, makro: 0, meta: 0 };
+      allSubmissions.forEach(s => { if (counts[s.dominant] !== undefined) counts[s.dominant]++; });
+      const top = total ? Object.keys(counts).reduce((a, b) => counts[a] >= counts[b] ? a : b) : null;
+      document.getElementById('statTopCompetency').textContent = top ? `${COMPETENCIES[top].short} (${counts[top]} kişi)` : 'Henüz veri yok';
+
+      document.getElementById('classChartBars').innerHTML = ['mikro', 'mezo', 'makro', 'meta'].map(k => {
+        const p = total ? Math.round((counts[k] / total) * 100) : 0;
+        return `<div><div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${COMPETENCIES[k].short}</span><span class="${COMPETENCIES[k].colorText} font-bold">%${p} (${counts[k]})</span></div><div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full ${COMPETENCIES[k].colorBg}" style="width:${p}%"></div></div></div>`;
+      }).join('');
+
+      const q = document.getElementById('adminSearch').value.toLowerCase();
+      const flt = document.getElementById('adminFilterComp').value;
+      const rows = allSubmissions.filter(s => (flt === 'ALL' || s.dominant === flt) && ((s.name || '').toLowerCase().includes(q) || (s.dept || '').toLowerCase().includes(q)));
+      const tbody = document.getElementById('adminTableBody');
+      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400 text-xs">Kayıt bulunamadı.</td></tr>`; return; }
+      tbody.innerHTML = rows.map(r => {
+        const c = COMPETENCIES[r.dominant] || COMPETENCIES.mikro;
+        return `<tr class="hover:bg-slate-800/40">
+          <td class="px-4 py-3 font-semibold text-white">${r.name}</td>
+          <td class="px-4 py-3 text-xs text-slate-300">${r.dept} <span class="text-slate-500">(${r.level})</span></td>
+          <td class="px-4 py-3"><span class="px-2 py-1 rounded-full border text-[11px] font-bold ${c.badge}">${c.short}</span></td>
+          <td class="px-4 py-3 hidden md:table-cell text-[11px] text-slate-400">Mi:${r.pct?.mikro||0}% Me:${r.pct?.mezo||0}% Ma:${r.pct?.makro||0}% Mt:${r.pct?.meta||0}%</td>
+          <td class="px-4 py-3 text-right"><button class="btn-det px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-semibold" data-id="${r.id}">Gör</button></td>
+        </tr>`;
+      }).join('');
+      tbody.querySelectorAll('.btn-det').forEach(b => b.onclick = () => {
+        const rec = allSubmissions.find(x => x.id === b.dataset.id);
+        if (rec) { renderReportHTML(rec, document.getElementById('modalReportDetailContent')); document.getElementById('modalReportDetail').classList.remove('hidden'); }
+      });
+    }
+
+    document.getElementById('adminSearch').oninput = renderAdminPanel;
+    document.getElementById('adminFilterComp').onchange = renderAdminPanel;
+    document.getElementById('btnCloseReportDetail').onclick = () => document.getElementById('modalReportDetail').classList.add('hidden');
+
+    // QR Modal
+    document.getElementById('btnOpenQR').onclick = () => {
+      const url = window.location.href;
+      document.getElementById('qrLinkInput').value = url;
+      const qc = document.getElementById('qrcodeContainer'); qc.innerHTML = '';
+      new QRCode(qc, { text: url, width: 180, height: 180 });
+      document.getElementById('modalQR').classList.remove('hidden');
+    };
+    document.getElementById('btnCloseQR').onclick = () => document.getElementById('modalQR').classList.add('hidden');
+    document.getElementById('btnCopyQRLink').onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById('qrLinkInput').value);
+      document.getElementById('qrCopyFeedback').textContent = 'Link kopyalandı!';
+      setTimeout(() => document.getElementById('qrCopyFeedback').textContent = '', 2000);
+    };
+
+    // Admin PIN (6125)
+    document.getElementById('btnOpenAdmin').onclick = () => {
+      document.getElementById('inputAdminPin').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('modalAdminPin').classList.remove('hidden');
+    };
+    document.getElementById('btnClosePin').onclick = () => document.getElementById('modalAdminPin').classList.add('hidden');
+    document.getElementById('btnSubmitPin').onclick = () => {
+      if (document.getElementById('inputAdminPin').value === '6125') {
+        document.getElementById('modalAdminPin').classList.add('hidden');
+        renderAdminPanel(); showView('admin');
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    };
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
